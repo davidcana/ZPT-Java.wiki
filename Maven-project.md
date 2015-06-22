@@ -10,11 +10,13 @@ If you want to add JPT to any java project:
       
 
 Add to your POM file of any project you want JPT to work the next dependency : 
+
 `<dependency> `
     `<groupId>org.javapagetemplates</groupId>`
     `<artifactId>jpt</artifactId> <version>0.12.0</version>`
 `</dependency>`
 
 For eclipse integration: 
+
 `mvn eclipse: clean // Deletes the .project, .classpath, .wtpmodules files and .settings folder used by Eclipse `
 `mvn -Declipse.workspace=/home/user/workspace eclipse:eclipse // Generates needed eclipse configuration files`
