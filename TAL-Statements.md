@@ -1,5 +1,3 @@
-## TAL Statements
-
 All TAL statements behave almost exactly as in ZPT, except for `tal:no-call` which is not yet implemented (if you need it, holler). `tal:condition` and `tal:omit-tag` must cast their expression to a boolean, which follows the rules described for [Not expressions](#tales.not).
 
 ### tal:repeat
