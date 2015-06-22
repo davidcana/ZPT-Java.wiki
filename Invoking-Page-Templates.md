@@ -9,7 +9,7 @@ But, how can we use JPT? The `context` may be any Java object. This is the same 
 
 An example of invoking a PageTemplate from a Servlet: 
 
-```
+```Java
 public class MyServlet extends HttpServlet { 
 
     public void service( HttpServletRequest request, HttpServletResponse response ) throws ServletException, IOException { 
