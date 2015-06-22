@@ -6,7 +6,7 @@ The `Resolver` class contains these methods:
 *   `getResource( String uri )`
 *   `getScript( String uri )`
 
-The `getPageTemplate` method returns a `PageTemplate` instance which can then be used for macro processing. `getScript` returns [script](#tales.java.scripts) that is then executed. `getResource` is there in case anyone needs a more generic resource finding method and returns a `URL`. If the URI passed to these methods is relative it will be resolved relative to the URI of the current template.
+The `getPageTemplate` method returns a `PageTemplate` instance which can then be used for macro processing. `getScript` returns [script](/davidcana/JPT/wiki/TALES-Expression-Syntax#scripts) that is then executed. `getResource` is there in case anyone needs a more generic resource finding method and returns a `URL`. If the URI passed to these methods is relative it will be resolved relative to the URI of the current template.
 
 For example:
 ```xml
