@@ -75,7 +75,7 @@ Array members may be accessed using the same syntax as in Java. Any number of di
 
 In ZPT, when expressions start to get complicated, you can resort to using python expressions. Although, truly complicated logic should be encapsulated in methods in external objects, sometimes you just want write a simple boolean expression or add two numbers. JPT includes some helper objects, (`date`) and expressions which are available to the template as variables.
 
-Helper objects were added to JPT before the author discovered [BeanShell](http://www.beanshell.org) and integrated it into JPT. This allows JPT the use of [Java expressions](#tales.java) just like the use of Python expressions in ZPT. Anyway, using JPT expressions and helpers the need of using java expressions reduces very much.
+Helper objects were added to JPT before the author discovered [BeanShell](http://www.beanshell.org) and integrated it into JPT. This allows JPT the use of [Java expressions](#java-expressions) just like the use of Python expressions in ZPT. Anyway, using JPT expressions and helpers the need of using java expressions reduces very much.
 
 #### DateHelper
 
@@ -126,7 +126,7 @@ If you prefer to use the '~' char use this:
 
 #### Scripts
 
-Snippets of code that are longer than a line or two can be stored externally in a script that is callable by JPT. Scripts are accessed using the `resolver` variable just like with [macros](#metal). The `Resolver.getScript( String uri )` method returns a Script object that is evaluated by executing the code. The return value, if not specified by a `return` statement is that last expression in the script. Example:  
+Snippets of code that are longer than a line or two can be stored externally in a script that is callable by JPT. Scripts are accessed using the `resolver` variable just like with [macros](/davidcana/JPT/wiki/METAL). The `Resolver.getScript( String uri )` method returns a Script object that is evaluated by executing the code. The return value, if not specified by a `return` statement is that last expression in the script. Example:  
 
 <div tal:content="resolver/getScript( 'coolscript.bsh' )">
   The output of my very cool BeanShell script.
