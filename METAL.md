@@ -8,14 +8,11 @@ The `Resolver` class contains these methods:
 
 The `getPageTemplate` method returns a `PageTemplate` instance which can then be used for macro processing. `getScript` returns [script](#tales.java.scripts) that is then executed. `getResource` is there in case anyone needs a more generic resource finding method and returns a `URL`. If the URI passed to these methods is relative it will be resolved relative to the URI of the current template.
 
-For example:  
-
-`<html metal:use-macro="resolver/getPageTemplate( '../base.jpt' )/macros/page"> `
-
-    `<div metal:fill-slot="content">`
-
-        `This is the content for my web page. `
-
-    `</div> `
-
-`</html>`
+For example:
+```xml
+<html metal:use-macro="resolver/getPageTemplate( '../base.jpt' )/macros/page">
+    <div metal:fill-slot="content">
+        This is the content for my web page.
+    </div>
+</html>
+```
