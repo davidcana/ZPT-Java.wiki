@@ -133,7 +133,7 @@ Snippets of code that are longer than a line or two can be stored externally in 
 </div>
       
 
-The kind of script depends on the extension of the file. By default file names ended by `'.bsh'` are interpreted by BeanShell and file names ended by `'.groovy'` by Groovy. JPT allows to customize this settings and to add support from more script types and file extensions. See [JPT context section](#tales.context) for details.
+The kind of script depends on the extension of the file. By default file names ended by `'.bsh'` are interpreted by BeanShell and file names ended by `'.groovy'` by Groovy. JPT allows to customize this settings and to add support from more script types and file extensions. See [JPT context section](/davidcana/JPT/wiki/JPT-context) for details.
 
 #### Variables
 
