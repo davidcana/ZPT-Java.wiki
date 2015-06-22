@@ -8,23 +8,15 @@ There are a few minor variations for `tal:repeat`. The repeat expression must ev
 
 This tag does not exist in ZPT. It allows to set an expression as the tag name ignoring the tag name in the template, unless it evaluates to `null`. Some examples:
 
-`<tal:block tal:define="condition true"> `
-
-    `<p tal:tag="cond: condition 'div' 'span'">`
-
-        `The tag is div. `
-
-    `</p> `
-
-`</tal:block> `
-
-
-`<tal:block> `
-
-    `<p tal:tag="null"> `
-
-        `The tag is p. `
-
-    `</p> `
-
-`</tal:block>`
+```xml
+<tal:block tal:define="condition true">
+    <p tal:tag="cond: condition 'div' 'span'">
+        The tag is div.
+    </p>
+</tal:block>
+<tal:block>
+    <p tal:tag="null">
+        The tag is p.
+    </p>
+</tal:block>
+```
