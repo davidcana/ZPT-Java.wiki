@@ -17,9 +17,9 @@ If you want to add JPT to any java project:
 `mvn install          // Install the project in the local repository`
       
 
-Add to your POM file of any project you want JPT to work the next dependency : 
+Add to your POM file of any project you want JPT to work the next dependency: 
 
-`<dependency>
+<dependency>
 
     <groupId>org.javapagetemplates</groupId>
 
@@ -27,7 +27,7 @@ Add to your POM file of any project you want JPT to work the next dependency :
 
     <version>0.12.0</version
 
-</dependency>`
+</dependency>
 
 For eclipse integration: 
 
