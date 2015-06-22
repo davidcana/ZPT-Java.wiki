@@ -1,5 +1,3 @@
-## TALES Expression Syntax
-
 There are some fundamental differences between path expressions in ZPT and JPT. Generally speaking, path expressions are resolved in JPT by traversing, by means of reflection, properties and methods of Java objects.
 
 ### Path Expressions
