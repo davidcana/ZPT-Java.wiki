@@ -1,5 +1,3 @@
-### Maven project
-
 JPT uses [Maven](https://maven.apache.org/) as build automation tool. If you know how a Maven project works you can skip this chapter.
 
 If you want to test JPT the next command lines are useful: 
