@@ -1,5 +1,3 @@
-## METAL
-
 METAL statements behave exactly as in ZPT. The only difference, which is really a difference in Path expressions, is the means of finding another template which contains macros. Since, there is no Zope tree in which to locate templates, templates must be resolved via a URI. The predefined variable, `resolver`, holds a reference to an instance of `Resolver` which can be used to resolve references to external templates.
 
 The `Resolver` class contains these methods:
