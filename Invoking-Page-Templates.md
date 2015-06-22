@@ -1,5 +1,3 @@
-## Invoking Page Templates
-
 There are 2 available implementations of JPT. The first one is PageTemplateImpl, that makes all the job in one phase, reading the JPT file and generating the output simultaneously. The second one is TwoPhasesPageTemplateImpl, that divides the job in two phases:
 
 *   A first phase reading the JPT and generating a java representation.
