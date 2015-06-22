@@ -132,7 +132,7 @@ Snippets of code that are longer than a line or two can be stored externally in 
 <div tal:content="resolver/getScript( 'coolscript.bsh' )">
   The output of my very cool BeanShell script.
 </div>
-```xml 
+```
 
 The kind of script depends on the extension of the file. By default file names ended by `'.bsh'` are interpreted by BeanShell and file names ended by `'.groovy'` by Groovy. JPT allows to customize this settings and to add support from more script types and file extensions. See [JPT context section](/davidcana/JPT/wiki/JPT-context) for details.
 
