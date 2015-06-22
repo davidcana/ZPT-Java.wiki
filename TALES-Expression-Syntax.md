@@ -30,9 +30,10 @@ A variable is either predefined, defined via a `tal:define` attribute, or passed
 The scope of the variables defined via a `tal:define` attribute is local. An example: 
 
 `<div tal:define="a here/number"> `
+
     `<span tal:replace="a">5</span>`
+
 `</div>`
-`<span tal:replace="a">null</span>`
 
 At the first replace the value in `here/number` will be used. At the second replace, a `null` value (the `a` variable is out of scope).  
  The following variables are defined in ZPT but not in JPT: `options, CONTEXTS, root, container, request, user, modules`. The following variables are defined in ZPT but aren't yet implemented in JPT: `nothing, default, attrs`. If you need these, holler.
@@ -109,8 +110,8 @@ We can also use another kind of expression:
 
 The default evaluator for `java:` expressions is BeanShell. JPT also makes it easy to define any other scripting language as the default. It declares 3 very simple interfaces (`EvaluationHelper`, `Evaluator` y `Script`) that must be implemented to use a scripting language. JPT includes 2 implementations: for [BeanShell](http://www.beanshell.org) and for [Groovy](http://www.groovy-lang.org). Additional implementations can be added. Use the `void setExpressionEvaluator( Evaluator expressionEvaluator )` of the `JPTContext` class for customizing the evaluator for java labeled expressions; to set Groovy use:
 
-JPTContext.getInstance().setExpressionEvaluator( 
-                    GroovyEvaluator.getInstance() );
+`JPTContext.getInstance().setExpressionEvaluator( `
+                    `GroovyEvaluator.getInstance() );`
       
 
 What happens when you want to use ampersands in a java expression? You must escape them because a Java Page Template must be a well formed XML document. An example:
@@ -121,7 +122,9 @@ That code is awfull. JPT provides an alternative method to escape ampersands. Re
 
 *   `java: condition1 __ condition2`. True only if both conditions are true
 
-If you prefer to use the '~' char use this: JPTContext.getInstance().setCharToReplaceAmpersand( '~' );
+If you prefer to use the '~' char use this: 
+
+`JPTContext.getInstance().setCharToReplaceAmpersand( '~' );`
 
 #### Scripts
 
