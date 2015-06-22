@@ -9,9 +9,9 @@ The goal of Page Templates is to allow designers and programmers to work togethe
 
 Page Templates aim at this goal by adopting three principles:
 
-    - Play nicely with editing tools.
-    - What you see is very similar to what you get.
-    - Keep code out of templates, except for structural logic.
+* Play nicely with editing tools.
+* What you see is very similar to what you get.
+* Keep code out of templates, except for structural logic.
 
 A Page Template is like a model of the pages that it will generate. In particular, it is parseable by most HTML tools.
 ***
