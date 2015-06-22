@@ -1,4 +1,4 @@
-## Zope Page Templates
+## Java Page Templates
 
 Welcome to the JPT wiki!
 
