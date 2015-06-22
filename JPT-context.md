@@ -1,5 +1,3 @@
-## JPT context
-
 You can use some methods of the JPTContext class to configure some options (see javadocs to view complete list of methods):
 
 *   `void setParseHTMLFragments( boolean value )` Allow or deny parsing of HTML fragments. Default is true.
