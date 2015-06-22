@@ -1,4 +1,4 @@
-Home
+[Home](/davidcana/JPT/wiki)
 
 1. [Intro](/davidcana/JPT/wiki/Intro)
 1. [Maven project](/davidcana/JPT/wiki/Maven-project)
