@@ -128,10 +128,11 @@ If you prefer to use the '~' char use this:
 
 Snippets of code that are longer than a line or two can be stored externally in a script that is callable by JPT. Scripts are accessed using the `resolver` variable just like with [macros](/davidcana/JPT/wiki/METAL). The `Resolver.getScript( String uri )` method returns a Script object that is evaluated by executing the code. The return value, if not specified by a `return` statement is that last expression in the script. Example:  
 
+```xml
 <div tal:content="resolver/getScript( 'coolscript.bsh' )">
   The output of my very cool BeanShell script.
 </div>
-      
+```xml 
 
 The kind of script depends on the extension of the file. By default file names ended by `'.bsh'` are interpreted by BeanShell and file names ended by `'.groovy'` by Groovy. JPT allows to customize this settings and to add support from more script types and file extensions. See [JPT context section](/davidcana/JPT/wiki/JPT-context) for details.
 
