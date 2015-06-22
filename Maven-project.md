@@ -17,15 +17,13 @@ If you want to add JPT to any java project:
 
 Add to your POM file of any project you want JPT to work the next dependency: 
 
+```xml
 <dependency>
-
     <groupId>org.javapagetemplates</groupId>
-
     <artifactId>jpt</artifactId>
-
     <version>0.12.0</version
-
 </dependency>
+```
 
 For eclipse integration: 
 
