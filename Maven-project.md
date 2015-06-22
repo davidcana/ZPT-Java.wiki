@@ -21,7 +21,7 @@ Add to your POM file of any project you want JPT to work the next dependency:
 <dependency>
     <groupId>org.javapagetemplates</groupId>
     <artifactId>jpt</artifactId>
-    <version>0.12.0</version
+    <version>0.12.0</version>
 </dependency>
 ```
 
