@@ -27,11 +27,11 @@ A variable is either predefined, defined via a `tal:define` attribute, or passed
 
 The scope of the variables defined via a `tal:define` attribute is local. An example: 
 
-`<div tal:define="a here/number"> `
-
-    `<span tal:replace="a">5</span>`
-
-`</div>`
+```xml
+<div tal:define="a here/number">
+    <span tal:replace="a">5</span>
+</div>
+```
 
 At the first replace the value in `here/number` will be used. At the second replace, a `null` value (the `a` variable is out of scope).  
  The following variables are defined in ZPT but not in JPT: `options, CONTEXTS, root, container, request, user, modules`. The following variables are defined in ZPT but aren't yet implemented in JPT: `nothing, default, attrs`. If you need these, holler.
