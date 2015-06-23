@@ -20,9 +20,9 @@ A variable is either predefined, defined via a `tal:define` attribute, or passed
 
 *   `here` refers to the context object, passed in at runtime
 *   `template` refers to the template object
-*   `resolver` refers to an instance of `Resolver` and is used to find resources, such as other templates. see `[metal:use-macro](#metal)`
-*   `repeat` see `[tal:repeat](#tal.repeat)`
-*   `date` an instance of a `[date helper](#tales.helpers.date)`
+*   `resolver` refers to an instance of `Resolver` and is used to find resources, such as other templates. see [metal:use-macro](/davidcana/JPT/wiki/METAL)
+*   `repeat` see [tal:repeat](/davidcana/JPT/wiki/TAL-Statements#talrepeat)
+*   `date` an instance of a [date helper](#datehelper)
 *   `shell` refers to an instance of `EvaluationHelper`.
 
 The scope of the variables defined via a `tal:define` attribute is local. An example: 
