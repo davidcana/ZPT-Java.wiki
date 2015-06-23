@@ -1,4 +1,4 @@
-There are 2 available implementations of JPT. The first one is PageTemplateImpl, that makes all the job in one phase, reading the JPT file and generating the output simultaneously. The second one is TwoPhasesPageTemplateImpl, that divides the job in two phases:
+There are 2 available implementations of JPT. The first one is `PageTemplateImpl`, that makes all the job in one phase, reading the JPT file and generating the output simultaneously. The second one is `TwoPhasesPageTemplateImpl`, that divides the job in two phases:
 
 *   A first phase reading the JPT and generating a java representation.
 *   A second phase reading the java representation and generating the real output.
@@ -7,7 +7,7 @@ It is recommended to use the two phases implementation, the performance is bette
 
 But, how can we use JPT? The `context` may be any Java object. This is the same object referred to by `here` in path expressions. The `dictionary` is optional and may be used to define variables for use by the template.
 
-An example of invoking a PageTemplate from a Servlet: 
+An example of invoking a `PageTemplate` from a `Servlet`: 
 
 ```Java
 public class MyServlet extends HttpServlet { 
