@@ -1,3 +1,3 @@
-Please, take a look to test files in `test/resources` to view more JPT examples. The files ending by `'.jpt'` are the templates; the files ending by `'-1P.html'` are the expected test results for 1 phase implementation; the files ending by `'-2P.html'` are the expected test results for 2 phases implementation.
+Please, take a look to test files in `test/resources` to view more ZPT-Java examples. The files ending by `'.zpt'` are the templates; the files ending by `'-1P.html'` are the expected test results for 1 phase implementation; the files ending by `'-2P.html'` are the expected test results for 2 phases implementation.
 
-Take a look at [Invoking page templates](/davidcana/JPT/wiki/Invoking-Page-Templates) to see more details about the 2 implementations of JPT.
+Take a look at [Invoking page templates](/davidcana/ZPT-Java/wiki/Invoking-Page-Templates) to see more details about the 2 implementations of ZPT-Java.
