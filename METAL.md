@@ -10,7 +10,7 @@ The `getPageTemplate` method returns a `PageTemplate` instance which can then be
 
 For example:
 ```xml
-<html metal:use-macro="resolver/getPageTemplate( '../base.jpt' )/macros/page">
+<html metal:use-macro="resolver/getPageTemplate( '../base.zpt' )/macros/page">
     <div metal:fill-slot="content">
         This is the content for my web page.
     </div>
