@@ -2,7 +2,6 @@
 
 1. [Intro](/davidcana/ZPT-Java/wiki/Intro)
 1. [Using ZPT-Java](/davidcana/ZPT-Java/wiki/Using-Java-ZPT)
-1. [Maven project](/davidcana/ZPT-Java/wiki/Maven-project)
 1. [Evaluation order](/davidcana/ZPT-Java/wiki/Evaluation-order)
 1. [TALES Expression Syntax](/davidcana/ZPT-Java/wiki/TALES-Expression-Syntax)
 1. [TAL Statements](/davidcana/ZPT-Java/wiki/TAL-Statements)
@@ -10,3 +9,4 @@
 1. [METAL](/davidcana/ZPT-Java/wiki/METAL)
 1. [More examples](/davidcana/ZPT-Java/wiki/More-examples)
 1. [ZPT context](/davidcana/ZPT-Java/wiki/ZPT-context)
+1. [Building and testing](/davidcana/ZPT-Java/wiki/Building-and-testing)
