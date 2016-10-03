@@ -1,4 +1,4 @@
-There are some fundamental differences between path expressions in ZPT and JPT. Generally speaking, path expressions are resolved in JPT by traversing, by means of reflection, properties and methods of Java objects.
+There are some fundamental differences between path expressions in ZPT and ZPT-Java. Generally speaking, path expressions are resolved in ZPT-Java by traversing, by means of reflection, properties and methods of Java objects.
 
 ### Path Expressions
 
@@ -20,8 +20,8 @@ A variable is either predefined, defined via a `tal:define` attribute, or passed
 
 *   `here` refers to the context object, passed in at runtime
 *   `template` refers to the template object
-*   `resolver` refers to an instance of `Resolver` and is used to find resources, such as other templates. see [metal:use-macro](/davidcana/JPT/wiki/METAL)
-*   `repeat` see [tal:repeat](/davidcana/JPT/wiki/TAL-Statements#talrepeat)
+*   `resolver` refers to an instance of `Resolver` and is used to find resources, such as other templates. see [metal:use-macro](/davidcana/ZPT-Java/wiki/METAL)
+*   `repeat` see [tal:repeat](/davidcana/ZPT-Java/wiki/TAL-Statements#talrepeat)
 *   `date` an instance of a [date helper](#datehelper)
 *   `shell` refers to an instance of `EvaluationHelper`.
 
@@ -34,7 +34,7 @@ The scope of the variables defined via a `tal:define` attribute is local. An exa
 ```
 
 At the first replace the value in `here/number` will be used. At the second replace, a `null` value (the `a` variable is out of scope).  
- The following variables are defined in ZPT but not in JPT: `options, CONTEXTS, root, container, request, user, modules`. The following variables are defined in ZPT but aren't yet implemented in JPT: `nothing, default, attrs`. If you need these, holler.
+ The following variables are defined in ZPT but not in ZPT-Java: `options, CONTEXTS, root, container, request, user, modules`. The following variables are defined in ZPT but aren't yet implemented in ZPT-Java: `nothing, default, attrs`. If you need these, holler.
 
 #### Classes
 
@@ -69,13 +69,13 @@ Properties and methods must be publically accessible. The last element in a path
 Array members may be accessed using the same syntax as in Java. Any number of dimensions are supported. The expression inside the array accessor may be any TALES expression and must evaluate to an integer value. If an array accessor is found modifying an object that is not an array an exception is thrown.
 
 *   `here/people[ 2 ]`
-*   `here/grid[ point / x ][ point / y ]`
+*   `here/grid[ x ][ y ]`
 
 ### Helper Objects
 
-In ZPT, when expressions start to get complicated, you can resort to using python expressions. Although, truly complicated logic should be encapsulated in methods in external objects, sometimes you just want write a simple boolean expression or add two numbers. JPT includes some helper objects, (`date`) and expressions which are available to the template as variables.
+In ZPT, when expressions start to get complicated, you can resort to using python expressions. Although, truly complicated logic should be encapsulated in methods in external objects, sometimes you just want write a simple boolean expression or add two numbers. ZPT-Java includes some helper objects, (`date`) and expressions which are available to the template as variables.
 
-Helper objects were added to JPT before the author discovered [BeanShell](http://www.beanshell.org) and integrated it into JPT. This allows JPT the use of [Java expressions](#java-expressions) just like the use of Python expressions in ZPT. Anyway, using JPT expressions and helpers the need of using java expressions reduces very much.
+Helper objects were added to ZPT-Java before the author discovered [BeanShell](http://www.beanshell.org) and integrated it into ZPT-Java. This allows ZPT-Java the use of [Java expressions](#java-expressions) just like the use of Python expressions in ZPT. Anyway, using ZPT-Java expressions and helpers the need of using java expressions reduces very much.
 
 #### DateHelper
 
@@ -89,7 +89,7 @@ The format string follows the same rules used by [SimpleDateFormat](https://docs
 
 ### Java expressions
 
-Java expressions are made possible in JPT by [BeanShell](http://www.beanshell.org), a scripting language that is fully compatible with the Java programming language and adds some features of its own. For the complete rundown and what you can do with BeanShell, you should visit their [website](http://www.beanshell.org). The interpreter is very light weight and makes some very cool things possible.
+Java expressions are made possible in ZPT-Java by [BeanShell](http://www.beanshell.org), a scripting language that is fully compatible with the Java programming language and adds some features of its own. For the complete rundown and what you can do with BeanShell, you should visit their [website](http://www.beanshell.org). The interpreter is very light weight and makes some very cool things possible.
 
 Java expressions work just like Python expressions in ZPT except that the Java language is used instead of Python. Any legal Java (or BeanShell) expression may be evaluated. Some examples:
 
@@ -106,9 +106,9 @@ We can also use another kind of expression:
 *   `java: 4 + 5` returns the int 9.
 *   `java: random = new Random( System.currentTimeMillis() ); 1 + random.nextInt( 10 )` generates a random number between 1 and 10.
 
-The default evaluator for `java:` expressions is BeanShell. JPT also makes it easy to define any other scripting language as the default. It declares 3 very simple interfaces (`EvaluationHelper`, `Evaluator` y `Script`) that must be implemented to use a scripting language. JPT includes 2 implementations: for [BeanShell](http://www.beanshell.org) and for [Groovy](http://www.groovy-lang.org). Additional implementations can be added. Use the `void setExpressionEvaluator( Evaluator expressionEvaluator )` of the `JPTContext` class for customizing the evaluator for java labeled expressions; to set Groovy use:
+The default evaluator for `java:` expressions is BeanShell. ZPT-Java also makes it easy to define any other scripting language as the default. It declares 3 very simple interfaces (`EvaluationHelper`, `Evaluator` y `Script`) that must be implemented to use a scripting language. ZPT-Java includes 2 implementations: for [BeanShell](http://www.beanshell.org) and for [Groovy](http://www.groovy-lang.org). Additional implementations can be added. Use the `void setExpressionEvaluator( Evaluator expressionEvaluator )` of the `ZPTContext` class for customizing the evaluator for java labeled expressions; to set Groovy use:
 
-`JPTContext.getInstance().setExpressionEvaluator( `
+`ZPTContext.getInstance().setExpressionEvaluator( `
                     `GroovyEvaluator.getInstance() );`
       
 
@@ -116,17 +116,17 @@ What happens when you want to use ampersands in a java expression? You must esca
 
 *   `java: condition1 &amp;&amp; condition2`. True only if both conditions are true
 
-That code is awfull. JPT provides an alternative method to escape ampersands. Replacing ampersands with another char; the default is '_'. The previous expression transforms into:
+That code is awfull. ZPT-Java provides an alternative method to escape ampersands. Replacing ampersands with another char; the default is '_'. The previous expression transforms into:
 
 *   `java: condition1 __ condition2`. True only if both conditions are true
 
 If you prefer to use the '~' char use this: 
 
-`JPTContext.getInstance().setCharToReplaceAmpersand( '~' );`
+`ZPTContext.getInstance().setCharToReplaceAmpersand( '~' );`
 
 #### Scripts
 
-Snippets of code that are longer than a line or two can be stored externally in a script that is callable by JPT. Scripts are accessed using the `resolver` variable just like with [macros](/davidcana/JPT/wiki/METAL). The `Resolver.getScript( String uri )` method returns a Script object that is evaluated by executing the code. The return value, if not specified by a `return` statement is that last expression in the script. Example:  
+Snippets of code that are longer than a line or two can be stored externally in a script that is callable by ZPT-Java. Scripts are accessed using the `resolver` variable just like with [macros](/davidcana/ZPT-Java/wiki/METAL). The `Resolver.getScript( String uri )` method returns a Script object that is evaluated by executing the code. The return value, if not specified by a `return` statement is that last expression in the script. Example:  
 
 ```xml
 <div tal:content="resolver/getScript( 'coolscript.bsh' )">
@@ -134,7 +134,7 @@ Snippets of code that are longer than a line or two can be stored externally in 
 </div>
 ```
 
-The kind of script depends on the extension of the file. By default file names ended by `'.bsh'` are interpreted by BeanShell and file names ended by `'.groovy'` by Groovy. JPT allows to customize this settings and to add support from more script types and file extensions. See [JPT context section](/davidcana/JPT/wiki/JPT-context) for details.
+The kind of script depends on the extension of the file. By default file names ended by `'.bsh'` are interpreted by BeanShell and file names ended by `'.groovy'` by Groovy. ZPT-Java allows to customize this settings and to add support from more script types and file extensions. See [ZPT-Java context section](/davidcana/ZPT-Java/wiki/ZPT-context) for details.
 
 #### Variables
 
@@ -142,7 +142,7 @@ Variables are shared between the page template and the shell context. So all of 
 
 ### Exists expressions
 
-Exists epxressions work more or less like in ZPT. If an expression evaluates to `null` or causes a NoSuchPathException to be thrown, the expression evaluates to `false`. Otherwise the expression evaluates to `true`.
+Exists expressions work more or less like in ZPT. If an expression evaluates to `null` or causes a NoSuchPathException to be thrown, the expression evaluates to `false`. Otherwise the expression evaluates to `true`.
 
 ### Not expressions
 
@@ -198,4 +198,4 @@ Some examples:
 
 ### Other expressions
 
-String expressions behave exactly as in ZPT. Python and Nocall expressions are not supported in JPT.
+String expressions behave exactly as in ZPT. Python expressions are not supported in ZPT-Java.
